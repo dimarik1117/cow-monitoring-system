@@ -1,0 +1,21 @@
+/* Global */
+@import "global/container.css";
+@import "global/reboot.css";
+@import "global/adaptivity.css";
+@import "global/animations.css";
+
+/* Blocks */
+@import "blocks/header.css";
+@import "blocks/hero.css";
+@import "blocks/upload.css";
+@import "blocks/selected-file.css";
+@import "blocks/slider.css";
+@import "blocks/btn.css";
+@import "blocks/message.css";
+@import "blocks/history.css";
+@import "blocks/stats.css";
+@import "blocks/download.css";
+@import "blocks/footer.css";
+@import "blocks/image-container.css";
+@import "blocks/loading.css";
+@import "blocks/result.css";

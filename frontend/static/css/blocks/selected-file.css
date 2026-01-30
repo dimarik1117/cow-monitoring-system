@@ -1,0 +1,31 @@
+.selected-file {
+    display: none;
+    margin-top: 15px;
+    padding: 15px;
+    background: #e9ecef;
+    border-radius: 10px;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+    animation: fadeIn 0.3s;
+}
+
+.selected-file__icon {
+    font-size: 24px;
+    color: #4facfe;
+}
+
+.selected-file__wrapper {
+    display: flex;
+    flex-direction: column;
+}
+
+.selected-file__text {
+    color: #666;
+    font-size: 0.9rem;
+}
+
+.selected-file__name {
+    color: #333;
+    font-size: 1rem;
+}

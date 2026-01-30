@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/static/css/style.css">
+    <!-- <link rel="stylesheet" href="/static/css/style.css?v={{ cache_bust }}"> -->
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <link rel="icon" type="image/png" href="/static/images/icon.png">
+    <title>Мониторинг коров на ферме</title>
+    <script src="/static/js/index.js" type="module"></script>
+    <!-- <script src="/static/js/index.js?v={{ cache_bust }}" type="module"></script> -->
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1 class="header__title"><i class="fas fa-cow"></i>Мониторинг коров на ферме</h1>
+            <p class="header__text">Детекция и подсчет коров с использованием искусственных нейронных сетей</p>
+        </header>
+        
+        <div class="hero">
+            <!-- левая часть -->
+            <div class="upload">
+                <h2 class="upload__title"><i class="fas fa-cloud-upload-alt"></i> Загрузка изображения</h2>
+                
+                <div class="upload__area" id="uploadArea">
+                    <div class="upload__content">
+                        <i class="upload__content-icon fas fa-file-upload"></i>
+                        <h3 class="upload__content-title">Перетащите изображение или нажмите для выбора</h3>
+                        <p class="upload__content-text">Поддерживаемые форматы: JPG, PNG, WEBP</p>
+                    </div>
+                    <input class="upload__input" type="file" id="fileInput" accept="image/*">
+                </div>
+                
+                <div class="selected-file" id="selectedFile">
+                    <i class="selected-file__icon fas fa-file-image"></i>
+                    <div class="selected-file__wrapper">
+                        <span class="selected-file__text">Выбран файл:</span>
+                        <strong class="selected-file__name" id="fileName"></strong>
+                    </div>
+                </div>
+                
+                <div class="slider">
+                    <div class="slider__container">
+                        <label class="slider__label" for="confidence">Порог уверенности: <span id="confidenceValue">0.25</span></label>
+                        <input class="slider__confidence" type="range" id="confidence" 
+                               min="0.1" max="0.9" step="0.05" value="0.25">
+                        <div class="slider__labels">
+                            <span>0.1</span>
+                            <span>0.5</span>
+                            <span>0.9</span>
+                        </div>
+                    </div>
+                    
+                    <button class="btn btn--process" id="processBtn" disabled>
+                        <i class="fas fa-rocket"></i> Начать обработку
+                    </button>
+                </div>
+                
+                <div class="loading" id="loading">
+                    <div class="loading__spinner"></div>
+                    <p>Обработка изображения нейросетью...</p>
+                </div>
+                
+                <div class="message message--error" id="errorMessage">
+                    <i class="message__icon fas fa-exclamation-circle"></i>
+                    <span id="errorText"></span>
+                </div>
+                
+                <div class="message message--success" id="successMessage">
+                    <i class="message__icon fas fa-check-circle"></i>
+                    <span id="successText"></span>
+                </div>
+                
+                <div class="history">
+                    <div class="history__header">
+                        <h3><i class="fas fa-history"></i> История запросов</h3>
+                    </div>
+                    <div class="history__list" id="historyList">
+                        <!-- история загружается через JS -->
+                    </div>
+                </div>
+            </div>
+            
+            <!-- правая часть -->
+            <div class="result">
+                <h2 class="result__title"><i class="fas fa-chart-bar"></i> Результаты детекции</h2>
+                
+                <div class="image-container" id="resultImageContainer">
+                    <div class="image-container__placeholder">
+                        <i class="image-container__icon fas fa-image"></i>
+                        <p>Здесь появится обработанное изображение</p>
+                    </div>
+                </div>
+                
+                <div class="stats" id="statsContainer">
+                    <h3 class="stats__title"><i class="fas fa-chart-pie"></i> Статистика обнаружения</h3>
+                    <div class="stats__grid">
+                        <div class="stats__card">
+                            <div class="stats__icon">
+                                <i class="fas fa-cow"></i>
+                            </div>
+                            <div class="stats__content">
+                                <span class="stats__label">Коров обнаружено</span>
+                                <span class="stats__value" id="cowCount">0</span>
+                            </div>
+                        </div>
+                        <div class="stats__card">
+                            <div class="stats__icon">
+                                <i class="fas fa-shapes"></i>
+                            </div>
+                            <div class="stats__content">
+                                <span class="stats__label">Всего объектов</span>
+                                <span class="stats__value" id="totalObjects">0</span>
+                            </div>
+                        </div>
+                        <div class="stats__card">
+                            <div class="stats__icon">
+                                <i class="fas fa-bullseye"></i>
+                            </div>
+                            <div class="stats__content">
+                                <span class="stats__label">Средняя уверенность</span>
+                                <span class="stats__value" id="avgConfidence">0.000</span>
+                            </div>
+                        </div>
+                        <div class="stats__card">
+                            <div class="stats__icon">
+                                <i class="fas fa-stopwatch"></i>
+                            </div>
+                            <div class="stats__content">
+                                <span class="stats__label">Время обработки</span>
+                                <span class="stats__value" id="processingTime">0.000 сек</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="download" id="downloadSection">
+                    <h3 class="download__title"><i class="fas fa-file-download"></i> Скачать отчет</h3>
+                    <p class="download__text">PDF-отчет с результатами детекции</p>
+                    <a class="btn download__btn" id="pdfDownload" href="#">
+                        <i class="fas fa-file-pdf"></i> Скачать PDF-отчет
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <footer class="footer">
+            <p>Мониторинг коров на ферме &copy; 2026 | Использует YOLOv8 для детекции объектов</p>
+        </footer>
+    </div>
+</body>
+</html>

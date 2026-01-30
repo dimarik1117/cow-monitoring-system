@@ -1,0 +1,15 @@
+.result {
+    flex: 1;
+    padding: 30px;
+}
+
+.result__title {
+    color: #333;
+    margin-bottom: 25px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #4facfe;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 1.5rem;
+}

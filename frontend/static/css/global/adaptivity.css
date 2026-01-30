@@ -1,0 +1,26 @@
+@media (max-width: 1024px) {
+    .hero {
+        flex-direction: column;
+    }
+    
+    .upload {
+        border-right: none;
+        border-bottom: 2px solid #e9ecef;
+    }
+    
+    .stats__grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .header__title {
+        font-size: 2rem;
+        flex-direction: column;
+        gap: 10px;
+    }
+    
+    .upload, .result {
+        padding: 20px;
+    }
+}
